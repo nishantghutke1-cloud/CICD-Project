@@ -16,5 +16,11 @@ Thumbs.db
 .idea/
 
 .keys
+.keys.pub
+.CI
+.CICD-pub
+keys
+keys.pub
 .terraform/
-.terraform.tfstate
+*.tfstate
+*.tfstate.*
