@@ -17,8 +17,8 @@ Thumbs.db
 
 .keys
 .keys.pub
-.CI
-.CICD-pub
+CI
+CICD-pub
 keys
 keys.pub
 .terraform/
