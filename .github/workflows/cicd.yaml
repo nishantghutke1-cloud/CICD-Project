@@ -1,0 +1,35 @@
+
+name: Node Application Deployment
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Deploy to EC2
+    runs-on: self-hosted
+
+    steps:
+      # 1. Checkout repository
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # 2. Check Docker installation
+      - name: Check Docker
+        run: |
+          docker --version
+          docker compose version
+
+      # 3. Deploy application
+      - name: Deploy using Docker Compose
+        run: |
+          docker compose up -d --build
+
+      # 4. Verify containers
+      - name: Check Containers
+        run: |
+          docker compose ps
